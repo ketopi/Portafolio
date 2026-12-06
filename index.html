@@ -654,6 +654,48 @@
             color: var(--accent);
         }
 
+        .skills-more {
+            grid-column: 1 / -1;
+        }
+
+        .skills-more summary {
+            cursor: pointer;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 0.4rem 0;
+            list-style: none;
+            transition: color 0.2s;
+        }
+
+        .skills-more summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .skills-more summary::before {
+            content: '+ ';
+            color: var(--accent);
+        }
+
+        .skills-more[open] summary::before {
+            content: '− ';
+        }
+
+        .skills-more summary:hover {
+            color: var(--accent);
+        }
+
+        .skills-more .skill-tags {
+            margin-top: 0.75rem;
+        }
+
+        .skills-more .skill-tag {
+            font-size: 0.72rem;
+            opacity: 0.75;
+        }
+
         /* ─── PROJECTS ─── */
 
         .projects-grid {
@@ -695,6 +737,16 @@
         .project-card:hover .project-thumb img {
             transform: scale(1.06);
             filter: brightness(1);
+        }
+
+        .project-thumb-duo {
+            display: flex;
+            gap: 2px;
+        }
+
+        .project-thumb-duo img {
+            width: 50%;
+            flex: 1;
         }
 
         .project-thumb-fallback {
@@ -1014,6 +1066,8 @@
             animation: fadeInUp 0.9s ease 0.4s both;
         }
 
+
+
         /* ─── MOBILE ─── */
         @media (max-width: 900px) {
             .hero-inner {
@@ -1117,7 +1171,7 @@
                 <li><a href="#sobre-mi" onclick="closeMenu()">Sobre mí</a></li>
                 <li><a href="#proyectos" onclick="closeMenu()">Proyectos</a></li>
                 <li><a href="#contacto" onclick="closeMenu()">Contacto</a></li>
-                <li><a href="mailto:kevtorrezpillco@gmail.com" class="nav-hire" onclick="closeMenu()">Contrátame</a>
+                <li><a href="mailto:totokevin6@gmail.com" class="nav-hire" onclick="closeMenu()">Contrátame</a>
                 </li>
             </ul>
             <div class="hamburger" id="hamburger" onclick="toggleMenu()">
@@ -1135,17 +1189,16 @@
         <div class="hero-bg"></div>
         <div class="hero-grid-line"></div>
         <div class="hero-inner container">
-
             <div class="hero-content">
-
-                <div class="hero-tag">Disponible para nuevos proyectos</div>
+                <div class="hero-tag">Disponible para oportunidades laborales</div>
                 <h1 class="hero-name">Kevin<br><em>Torrez</em></h1>
-                <p class="hero-role">Desarrollador Full Stack</p>
+                <p class="hero-role">Ingeniero en Sistemas · Full Stack Developer.</p>
                 <p class="hero-desc">
-                    Ingeniero en sistemas ubicado en <strong>Cochabamba, Bolivia</strong>.
-                    Especializado en el desarrollo de aplicaciones móviles, web y de escritorio.
-                    Actualmente lidero el desarrollo de <strong>Geo Catastro Móvil</strong>,
-                    una solución tecnológica de campo para la gestión catastral geográfica.
+                    Desarrollador enfocado en diseñar y construir soluciones tecnológicas
+                    de principio a fin. Cuento con experiencia en desarrollo de aplicaciones
+                    web, móviles y de escritorio, sistemas empresariales, APIs e
+                    infraestructura tecnológica. Me apasiona crear soluciones eficientes,
+                    escalables y orientadas a resolver problemas reales.
                 </p>
                 <div class="hero-cta">
                     <a href="#proyectos" class="btn btn-primary">
@@ -1163,7 +1216,7 @@
                         </svg>
                         Conversemos
                     </a>
-                    <a href="./CV - SIS - Kevin Torrez Pillco.pdf" download="CV-Kevin-Torrez.pdf"
+                    <a href="./CV-Kevin-Torrez-Hibrido.pdf" download="CV-Kevin-Torrez-Hibrido.pdf"
                         class="btn btn-outline">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2">
@@ -1178,7 +1231,7 @@
             <div class="hero-visual">
                 <div class="profile-ring">
                     <div class="profile-placeholder">
-                        <img src="./perfil.jpg" alt="Kevin Torrez"
+                        <img src="./img/perfil.webp" alt="Kevin Torrez"
                             onerror="this.style.display='none';this.parentElement.innerHTML='<svg width=\'100\' height=\'100\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%2363cab7\' stroke-width=\'1\'><path d=\'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2\'/><circle cx=\'12\' cy=\'7\' r=\'4\'/></svg>'">
                     </div>
                     <div class="profile-badge">
@@ -1200,403 +1253,724 @@
                         <h2 class="section-title">Construyo soluciones<br><em>que importan</em></h2>
                     </div>
                     <p>
-                        Soy desarrollador con experiencia en el ecosistema completo de desarrollo de software:
-                        desde aplicaciones móviles hasta sistemas web y de escritorio, con backends robustos
-                        , documentación técnica con <strong>Storybook y Docusaurus</strong>, y un enfoque constante en
-                        la escalabilidad
-                        de cada proyecto.
+                        Soy Ingeniero en Sistemas con experiencia en el desarrollo integral de software, abarcando
+                        aplicaciones web, móviles y de escritorio, sistemas empresariales como ERP y POS, desarrollo de
+                        APIs e integración de servicios. Me enfoco en construir soluciones robustas, escalables y
+                        adaptadas a las necesidades de cada proyecto.
                     </p>
                     <p>
-                        Actualmente lidero el desarrollo de <strong>Geo Catastro Móvil</strong>, un sistema integral
-                        de gestión catastral geográfica que combina tecnología GIS, sincronización en tiempo real
-                        y procesamiento de datos de campo, transformando la forma en que se recopila información
-                        territorial.
+                        También cuento con experiencia en infraestructura tecnológica, monitoreo de aplicaciones,
+                        servidores, bases de datos y clústeres de Kubernetes, así como en integración de sistemas de
+                        alertas y análisis de logs.
                     </p>
                     <p>
-                        Trabajo con responsabilidad, buena comunicación y compromiso con los plazos
-                        establecidos, ya sea liderando un proyecto de forma independiente o integrado
-                        a un equipo de desarrollo.
+                        Me caracterizo por trabajar con responsabilidad, el aprendizaje continuo y el compromiso con
+                        cada proyecto, ya sea trabajando de manera independiente o formando parte de un equipo de
+                        desarrollo.
                     </p>
+
+                    <div class="timeline">
+                        <div class="section-label" style="margin-bottom: 1.5rem;">Experiencia</div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-year">Actualidad · Cochabamba, Bolivia</div>
+                            <div class="timeline-title">Desarrollador Full Stack — Independiente / Freelance</div>
+                            <div class="timeline-desc">
+                                Diseño, desarrollo e implementación de soluciones de software
+                                a medida, abarcando aplicaciones web, móviles y de escritorio.
+                                Desarrollo de APIs REST, gestión de bases de datos e integración
+                                de servicios externos y tecnologías GIS.
+
+                                Responsable del ciclo completo de desarrollo, desde el análisis
+                                de requerimientos y diseño de arquitectura hasta la implementación,
+                                integración, despliegue y mantenimiento de las soluciones.
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-year">2026 · Formación académica</div>
+                            <div class="timeline-title">Ingeniero en Sistemas — UNIFRANZ</div>
+                            <div class="timeline-desc">
+                                Graduado de la Universidad Privada Franz Tamayo (UNIFRANZ),
+                                sede Cochabamba, obteniendo el título de Ingeniero en Sistemas.
+                                Formación orientada al análisis, diseño y desarrollo de
+                                soluciones de software, arquitectura de sistemas, bases de
+                                datos, redes e infraestructura tecnológica.
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-year">2025 · Cochabamba, Bolivia</div>
+                            <div class="timeline-title">Pasantía - Operaciones y monitoreo · VIVA (Trilogy)</div>
+                            <div class="timeline-desc">
+                                Participé en el área de operaciones y monitoreo de infraestructura
+                                tecnológica, realizando seguimiento a la disponibilidad y
+                                rendimiento de aplicaciones, servidores, bases de datos y
+                                clústeres de Kubernetes.
+
+                                Colaboré en la implementación y configuración de herramientas
+                                de monitoreo, integración de sistemas de alertas, análisis de
+                                logs e identificación de incidencias, facilitando la detección
+                                oportuna de problemas y contribuyendo a la estabilidad,
+                                disponibilidad y continuidad de los servicios tecnológicos.
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-year">2024 · Cochabamba, Bolivia</div>
+                            <div class="timeline-title">
+                                Pasantía — Desarrollo de Software · Catastro Cochabamba (Alcaldía)
+                            </div>
+                            <div class="timeline-desc">
+                                Participé en el desarrollo y optimización de soluciones
+                                tecnológicas para la gestión catastral municipal, trabajando
+                                en aplicaciones móviles y plataformas web.
+
+                                Desarrollé soluciones para la gestión de mapas geoespaciales,
+                                empadronamiento, consulta de trámites catastrales y digitalización
+                                de documentos. También realicé actualización de librerías,
+                                integración de APIs, geolocalización y optimización de interfaces.
+                            </div>
+                        </div>
+
+
+                    </div>
 
                 </div>
 
+
                 <div class="fade-in fade-in-delay-2">
-                    <div class="section-label" style="margin-bottom: 1.5rem;">Stack tecnológico</div>
+                    <div class="section-label" style="margin-bottom: 1.5rem;">
+                        Stack tecnológico
+                    </div>
+
                     <div class="skills-grid">
 
                         <div class="skill-group">
-                            <div class="skill-group-title">Mobile</div>
-                            <div class="skill-tags">
-                                <span class="skill-tag">React Native</span>
-                                <span class="skill-tag">Expo</span>
-                                <span class="skill-tag">Android</span>
-                            </div>
-                        </div>
-
-                        <div class="skill-group">
-                            <div class="skill-group-title">Frontend</div>
+                            <div class="skill-group-title">Software Development</div>
                             <div class="skill-tags">
                                 <span class="skill-tag">React</span>
-                                <span class="skill-tag">Tailwind</span>
                                 <span class="skill-tag">TypeScript</span>
-                                <span class="skill-tag">JavaScript</span>
+                                <span class="skill-tag">Tailwind CSS</span>
+                                <span class="skill-tag">React Native</span>
+                                <span class="skill-tag">Expo</span>
+                                <span class="skill-tag">FastAPI</span>
+                                <span class="skill-tag">NestJS</span>
+                                <span class="skill-tag">.NET</span>
+                                <span class="skill-tag">PostgreSQL</span>
                             </div>
                         </div>
 
                         <div class="skill-group">
-                            <div class="skill-group-title">Backend</div>
+                            <div class="skill-group-title">DevOps & Cloud</div>
                             <div class="skill-tags">
-                                <span class="skill-tag">FastAPI</span>
-                                <span class="skill-tag">.NET</span>
+                                <span class="skill-tag">Docker</span>
+                                <span class="skill-tag">Kubernetes</span>
+                                <span class="skill-tag">Linux</span>
+                                <span class="skill-tag">Git</span>
+                                <span class="skill-tag">GitHub Actions</span>
+                                <span class="skill-tag">CI/CD</span>
+                                <span class="skill-tag">Jenkins</span>
+                            </div>
+                        </div>
+
+                        <div class="skill-group">
+                            <div class="skill-group-title">Monitoreo & Observabilidad</div>
+                            <div class="skill-tags">
+                                <span class="skill-tag">Prometheus</span>
+                                <span class="skill-tag">Grafana</span>
+                                <span class="skill-tag">Zabbix</span>
+                                <span class="skill-tag">Elasticsearch</span>
+                            </div>
+                        </div>
+
+                        <div class="skill-group">
+                            <div class="skill-group-title">Arquitectura & Calidad</div>
+                            <div class="skill-tags">
+                                <span class="skill-tag">SOLID</span>
+                                <span class="skill-tag">Design Systems</span>
+                                <span class="skill-tag">Storybook</span>
+                                <span class="skill-tag">Vitest</span>
+                                <span class="skill-tag">Playwright</span>
+                                <span class="skill-tag">OWASP Top 10</span>
+                            </div>
+                        </div>
+
+                        <div class="skill-group">
+                            <div class="skill-group-title">GIS & Geoespacial</div>
+                            <div class="skill-tags">
+                                <span class="skill-tag">GIS / SIG</span>
+                                <span class="skill-tag">GeoServer</span>
+                                <span class="skill-tag">Esri / ArcGIS</span>
+                            </div>
+                        </div>
+
+                        <div class="skill-group">
+                            <div class="skill-group-title">Sistemas Empresariales</div>
+                            <div class="skill-tags">
+                                <span class="skill-tag">ERP</span>
+                                <span class="skill-tag">POS</span>
+                                <span class="skill-tag">Institutional Management</span>
+                            </div>
+                        </div>
+                        <details class="skills-more">
+                            <summary>Ver todas las herramientas (+36)</summary>
+                            <div class="skill-tags">
+                                <span class="skill-tag">JavaScript</span>
+                                <span class="skill-tag">Electron</span>
                                 <span class="skill-tag">C#</span>
                                 <span class="skill-tag">Python</span>
-                            </div>
-                        </div>
-
-                        <div class="skill-group">
-                            <div class="skill-group-title">Escritorio</div>
-                            <div class="skill-tags">
-                                <span class="skill-tag">Electron</span>
-                            </div>
-                        </div>
-
-                        <div class="skill-group">
-                            <div class="skill-group-title">Base de Datos & DevOps</div>
-                            <div class="skill-tags">
-                                <span class="skill-tag">SQL</span>
-                                <span class="skill-tag">Docker</span>
-                                <span class="skill-tag">Docker Compose</span>
-                                <span class="skill-tag">Jenkins</span>
-                                <span class="skill-tag">GitHub / GitLab</span>
-                                <span class="skill-tag">CI/CD</span>
-
-                            </div>
-                        </div>
-
-                        <div class="skill-group">
-                            <div class="skill-group-title">Documentación</div>
-                            <div class="skill-tags">
-                                <span class="skill-tag">Storybook</span>
-                                <span class="skill-tag">Docusaurus</span>
+                                <span class="skill-tag">Prisma</span>
+                                <span class="skill-tag">REST API</span>
                                 <span class="skill-tag">Swagger / OpenAPI</span>
+                                <span class="skill-tag">MySQL</span>
+                                <span class="skill-tag">SQL Server</span>
+                                <span class="skill-tag">SQLite</span>
+                                <span class="skill-tag">Firebase</span>
+                                <span class="skill-tag">InfluxDB</span>
+                                <span class="skill-tag">Docker Compose</span>
+                                <span class="skill-tag">Podman</span>
+                                <span class="skill-tag">Ubuntu</span>
+                                <span class="skill-tag">Red Hat Enterprise Linux</span>
+                                <span class="skill-tag">Windows Server</span>
+                                <span class="skill-tag">Observer</span>
+                                <span class="skill-tag">Factory</span>
+                                <span class="skill-tag">Strategy</span>
+                                <span class="skill-tag">Singleton</span>
+                                <span class="skill-tag">Docusaurus</span>
+                                <span class="skill-tag">Testing Unitario</span>
+                                <span class="skill-tag">Testing de Integración</span>
+                                <span class="skill-tag">k6</span>
+                                <span class="skill-tag">Postman</span>
+                                <span class="skill-tag">DBeaver</span>
+                                <span class="skill-tag">Lighthouse</span>
+                                <span class="skill-tag">@axe-core/playwright</span>
+                                <span class="skill-tag">GeoNode</span>
+                                <span class="skill-tag">Mapbox</span>
+                                <span class="skill-tag">Mobile GIS</span>
+                                <span class="skill-tag">Landing pages</span>
+                                <span class="skill-tag">Inventory Management</span>
+                                <span class="skill-tag">Automated Certificate Generation</span>
+                                <span class="skill-tag">Business Management Systems</span>
                             </div>
+                        </details>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── PROYECTOS ─── -->
+    <section id="proyectos">
+        <div class="container">
+            <div class="section-head fade-in">
+                <div class="section-label">Proyectos</div>
+                <h2 class="section-title">Trabajo <em>destacado</em></h2>
+                <p class="section-sub">Selección de proyectos que reflejan mi enfoque en soluciones reales,
+                    arquitectura
+                    sólida y experiencia de usuario cuidada.</p>
+            </div>
+
+            <div class="projects-grid">
+
+
+                <!-- Proyecto 1 -->
+                <div class="project-card fade-in">
+                    <div class="project-thumb">
+                        <img src="./img/geomovil.webp" alt="Geo Catastro Móvil" onerror="this.style.display='none'">
+                        <div class="project-thumb-fallback"
+                            style="background: linear-gradient(135deg, #0e1420, #1a2a3a);">🗺️</div>
+                        <span class="project-num">01</span>
+                    </div>
+                    <div class="project-body">
+                        <h3 class="project-title">Geo Catastro Móvil</h3>
+                        <p class="project-desc">
+                            Aplicación móvil orientada a la gestión y fiscalización
+                            catastral en campo. Permite consultar, registrar y actualizar
+                            información de predios, realizar verificaciones territoriales
+                            y gestionar datos georreferenciados mediante tecnologías GIS,
+                            facilitando el trabajo de los equipos de fiscalización y
+                            actualización catastral.
+                        </p>
+                        <div class="project-stack">
+                            <span class="stack-badge">React Native</span>
+                            <span class="stack-badge">Expo</span>
+                            <span class="stack-badge">GIS / SIG</span>
+                            <span class="stack-badge">Esri</span>
+                            <span class="stack-badge">PostgreSQL</span>
+
+                            <span class="stack-badge">Fast Api</span>
+                            <span class="stack-badge">Push Notifications</span>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Proyecto 2 -->
+                <div class="project-card fade-in fade-in-delay-1">
+                    <div class="project-thumb">
+                        <img src="./img/eccelisa.webp" alt="Fidara — Sistema de Gestión Parroquial"
+                            onerror="this.style.display='none'">
+                        <div class="project-thumb-fallback"
+                            style="background: linear-gradient(135deg, #0e1420, #1a1a2e);"></div>
+                        <span class="project-num">02</span>
+                    </div>
+
+                    <div class="project-body">
+                        <h3 class="project-title">Fidara — Sistema de Gestión Parroquial</h3>
+                        <p class="project-desc">
+                            Sistema integral de gestión parroquial diseñado para digitalizar
+                            y optimizar los procesos administrativos de iglesias y comunidades
+                            religiosas. Permite gestionar información institucional, administrar
+                            registros y automatizar la generación de certificados. Actualmente
+                            cuenta con una versión de escritorio funcional.
+                        </p>
+                        <div class="project-stack">
+                            <span class="stack-badge">Electron</span>
+                            <span class="stack-badge">SQLite</span>
+                            <span class="stack-badge">React</span>
+                            <span class="stack-badge">Auto-Updater</span>
                         </div>
 
+                    </div>
+
+                </div>
+
+                <!-- Proyecto 3 -->
+
+                <div class="project-card fade-in fade-in-delay-2">
+                    <div class="project-thumb">
+                        <img src="./img/sisitemaPOS.webp" alt="Sistema POS para restaurante"
+                            onerror="this.style.display='none'">
+                        <div class="project-thumb-fallback"
+                            style="background: linear-gradient(135deg, #0e1420, #2a1f0e);">🧾</div>
+                        <span class="project-num">03</span>
+                    </div>
+                    <div class="project-body">
+                        <h3 class="project-title">Sistema POS para Restaurante</h3>
+                        <p class="project-desc">
+                            Sistema de punto de venta diseñado para optimizar la gestión
+                            de pedidos y operaciones de restaurantes. Incluye administración
+                            de productos y categorías, interfaz de gestión de pedidos para
+                            cocina e impresión de tickets desde caja y cocina mediante
+                            impresoras conectadas por Wi-Fi. Actualmente permite realizar
+                            cobros en efectivo, mientras que la integración de pagos mediante
+                            QR y tarjeta se encuentra en desarrollo.
+                        </p>
+                        <div class="project-stack">
+                            <span class="stack-badge">React</span>
+                            <span class="stack-badge">NestJS</span>
+                            <span class="stack-badge">PostgreSQL</span>
+                            <span class="stack-badge">Podman Compose</span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="project-card fade-in">
+                    <div class="project-thumb">
+                        <img src="./img/LandinPage.webp" alt="Landing page Tropical Haven para hotel boutique"
+                            onerror="this.style.display='none'">
+                        <div class="project-thumb-fallback"
+                            style="background: linear-gradient(135deg, #0e1420, #142a26);">🌴</div>
+                        <span class="project-num">04</span>
+                    </div>
+                    <div class="project-body">
+                        <h3 class="project-title">Tropical Haven — Landing Page para Hotel</h3>
+                        <p class="project-desc">Landing page minimalista para un hotel boutique en Costa Rica.
+                            Presenta sus suites y experiencias con una estética editorial, sección de reservas,
+                            valoraciones de huéspedes y diseño responsive pensado para transmitir calma y
+                            confianza desde el primer vistazo.</p>
+                        <div class="project-stack">
+                            <span class="stack-badge">React</span>
+                            <span class="stack-badge">Vite</span>
+                            <span class="stack-badge">Tailwind CSS</span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Proyecto 8 -->
+                <div class="project-card fade-in">
+                    <div class="project-thumb">
+                        <img src="./img/Storybook.webp" alt="Documentación de componentes en Storybook"
+                            onerror="this.style.display='none'">
+                        <div class="project-thumb-fallback"
+                            style="background: linear-gradient(135deg, #0e1420, #1a1a2e);">🧩</div>
+                        <span class="project-num">05</span>
+                    </div>
+                    <div class="project-body">
+                        <h3 class="project-title">Design System — Biblioteca de Componentes UI</h3>
+                        <p class="project-desc">Desarrollo y personalización de un sistema de diseño con una
+                            biblioteca de componentes reutilizables para interfaces web. Incluye componentes
+                            documentados y organizados mediante Storybook, facilitando su reutilización,
+                            mantenimiento y consistencia visual entre proyectos.</p>
+                        <div class="project-stack">
+                            <span class="stack-badge">React</span>
+                            <span class="stack-badge">Storybook</span>
+                            <span class="stack-badge">Tailwind CSS</span>
+                            <span class="stack-badge">Design System</span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="project-card fade-in">
+                    <div class="project-thumb">
+                        <img src="./img/project-6.webp" alt="Seguimiento de trámites catastrales"
+                            onerror="this.style.display='none'">
+                        <div class="project-thumb-fallback"
+                            style="background: linear-gradient(135deg, #0e1420, #0a1a2a);">📱</div>
+                        <span class="project-num">06</span>
+                    </div>
+
+                    <div class="project-body">
+                        <h3 class="project-title">Valida Catastro — Seguimiento de Trámites</h3>
+
+                        <p class="project-desc">
+                            Aplicación móvil desarrollada para facilitar la consulta y
+                            el seguimiento de trámites catastrales. Permite a los usuarios
+                            verificar el estado de sus solicitudes mediante el escaneo
+                            de códigos QR o el ingreso manual del número de trámite y
+                            certificación, proporcionando acceso rápido y remoto a la
+                            información de sus gestiones catastrales.
+                        </p>
+                        <div class="project-stack">
+                            <span class="stack-badge">React Native</span>
+                            <span class="stack-badge">Expo</span>
+                            <span class="stack-badge">Código QR</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proyecto 5 -->
+                <div class="project-card fade-in">
+                    <div class="project-thumb">
+                        <img src="./img/project-4.webp" alt="SUMATE — Sistema de Empadronamiento"
+                            onerror="this.style.display='none'">
+                        <div class="project-thumb-fallback"
+                            style="background: linear-gradient(135deg, #0e1420, #0a1a2a);">📊</div>
+                        <span class="project-num">07</span>
+                    </div>
+
+                    <div class="project-body">
+                        <h3 class="project-title">SUMATE — Sistema de Empadronamiento</h3>
+
+                        <p class="project-desc">
+                            Aplicación móvil desarrollada para optimizar el proceso de
+                            empadronamiento mediante el registro, gestión y geolocalización
+                            de puntos de empadronamiento. Cuenta con tres roles diferenciados:
+                            usuario, empadronador y administrador, cada uno con funcionalidades
+                            específicas para facilitar la gestión y el seguimiento de la
+                            información en campo.
+                        </p>
+                        <div class="project-stack">
+                            <span class="stack-badge">React Native</span>
+                            <span class="stack-badge">Expo</span>
+                            <span class="stack-badge">Geolocalización</span>
+                            <span class="stack-badge">RBAC</span>
+                        </div>
+
+                    </div>
+                </div>
 
 
+                <div class="project-card fade-in">
+                    <div class="project-thumb">
+                        <img src="./img/project-5.webp" alt="Consulta de documentación catastral"
+                            onerror="this.style.display='none'">
+                        <div class="project-thumb-fallback"
+                            style="background: linear-gradient(135deg, #0e1420, #0a1a2a);">📊</div>
+                        <span class="project-num">08</span>
+                    </div>
+
+                    <div class="project-body">
+                        <h3 class="project-title">Consulta de Documentación Catastral</h3>
+
+                        <p class="project-desc">
+                            Aplicación móvil orientada a facilitar el acceso a la
+                            información catastral por parte de los funcionarios.
+                            Permite buscar predios mediante su código catastral y
+                            consultar de forma centralizada su documentación asociada,
+                            incluyendo archivos PDF, planos y otros documentos
+                            relevantes, agilizando la revisión y consulta de
+                            información técnica de cada predio.
+                        </p>
+                        <div class="project-stack">
+                            <span class="stack-badge">React Native</span>
+                            <span class="stack-badge">Expo</span>
+                            <span class="stack-badge">Documentos PDF</span>
+                        </div>
+
+                    </div>
+                </div>
+
+
+
+                <div class="project-card fade-in fade-in-delay-2">
+                    <div class="project-thumb">
+                        <img src="./img/alora.webp" alt="Sistema de Alquiler" onerror="this.style.display='none'">
+                        <div class="project-thumb-fallback"
+                            style="background: linear-gradient(135deg, #0e1420, #1f2a1a);">🏠</div>
+                        <span class="project-num">09</span>
+                    </div>
+                    <div class="project-body">
+                        <h3 class="project-title">Sistema de Gestión de Alquiler (Frontend)</h3>
+                        <p class="project-desc">Interfaz de gestión de alquileres desarrollada en React + Tailwind con
+                            diseño minimalista y enfoque en usabilidad para propietarios e inquilinos. Proyecto de
+                            frontend (sin backend).</p>
+                        <div class="project-stack">
+                            <span class="stack-badge">React</span>
+                            <span class="stack-badge">Tailwind CSS</span>
+                            <span class="stack-badge">Vercel</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proyecto 5 -->
+                <div class="project-card fade-in fade-in-delay-1">
+                    <div class="project-thumb">
+                        <img src="./img/phoenix.webp" alt="Phoenix Studio — Sitio web"
+                            onerror="this.style.display='none'">
+                        <div class="project-thumb-fallback"
+                            style="background: linear-gradient(135deg, #0e1420, #0a1a2a);">📊</div>
+                        <span class="project-num">10</span>
+                    </div>
+                    <div class="project-body">
+                        <h3 class="project-title">Phoenix Studio</h3>
+                        <p class="project-desc">Landing page para Phoenix Studio, con diseño moderno, responsive y
+                            navegación fluida. Desarrollada en React + Vite, optimizada para rendimiento y SEO.</p>
+                        <div class="project-stack">
+                            <span class="stack-badge">React</span>
+                            <span class="stack-badge">Vite</span>
+                            <span class="stack-badge">Spline</span>
+                        </div>
+                        
+                    </div>
+                </div>
+
+                <!-- Proyecto 6 -->
+                <div class="project-card fade-in fade-in-delay-2">
+                    <div class="project-thumb">
+                        <img src="./img/yolo.webp" alt="Clasificación de Tipos de Techo"
+                            onerror="this.style.display='none'">
+                        <div class="project-thumb-fallback"
+                            style="background: linear-gradient(135deg, #0e1420, #2a1f0e);">⛪</div>
+                        <span class="project-num">11</span>
+                    </div>
+                    <div class="project-body">
+                        <h3 class="project-title">Clasificación de Tipos de Techo</h3>
+                        <p class="project-desc">Sistema de clasificación en tiempo real para diferentes tipos de
+                            tejados
+                            mediante algoritmos de deep learning. Diseñado para aplicaciones catastrales y
+                            geoespaciales
+                            con alta precisión de detección.</p>
+                        <div class="project-stack">
+                            <span class="stack-badge">Python</span>
+                            <span class="stack-badge">Deep Learning</span>
+                            <span class="stack-badge">YOLO v8</span>
+                            <span class="stack-badge">GIS</span>
+                        </div>                        
+                    </div>
+
+                </div>
+
+                <!-- Proyecto 12 -->
+                <div class="project-card fade-in">
+                    <div class="project-thumb">
+
+                        <img src="./img/zabbix.webp" alt="Dashboard de monitoreo en Zabbix"
+                            onerror="this.style.display='none'">
+
+                        <div class="project-thumb-fallback"
+                            style="background: linear-gradient(135deg, #0e1420, #0a1a2a);">📈</div>
+                        <span class="project-num">12</span>
+                    </div>
+                    <div class="project-body">
+                        <h3 class="project-title">Centro de Monitoreo — Infraestructura y Servicios</h3>
+                        <p class="project-desc">
+                            Proyecto de monitoreo centralizado de aplicaciones, servidores y bases de datos,
+                            desarrollado a partir de la experiencia en el área de operaciones de VIVA
+                            (TrilogySoft). Integra métricas, alertas y análisis de logs para anticipar
+                            incidentes y mantener la disponibilidad de los servicios.
+                        </p>
+                        <div class="project-stack">
+                            <span class="stack-badge">Zabbix</span>
+                            <span class="stack-badge">Prometheus</span>
+                            <span class="stack-badge">Grafana</span>
+                            <span class="stack-badge">Elasticsearch</span>
+                            <span class="stack-badge">Alertas</span>
+                        </div>
+                        <!-- <div class="project-links">
+                            <a href="mailto:totokevin6@gmail.com?subject=Consulta%20sobre%20Centro%20de%20Monitoreo"
+                                class="btn btn-outline">Solicitar código o demo</a>
+                        </div> -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <section id="contacto">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="fade-in">
+                    <div class="section-head">
+                        <div class="section-label">Contacto</div>
+                        <h2 class="section-title">¿Tienes un<br><em>proyecto en mente?</em></h2>
+                    </div>
+                    <p class="contact-intro">
+                        Siempre estoy abierto a discutir nuevas oportunidades, proyectos interesantes o posibles
+                        colaboraciones. No dudes en escribirme.
+                    </p>
+                </div>
+
+                <div class="fade-in fade-in-delay-2">
+                    <div class="social-panel">
+                        <h3 class="social-panel-title">Conectemos</h3>
+                        <p class="social-panel-sub">Encuéntrame en estas plataformas</p>
+                        <div class="socials">
+                            <a href="mailto:totokevin6@gmail.com" class="social-btn" title="Email">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.5">
+                                    <path
+                                        d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                    <polyline points="22,6 12,13 2,6" />
+                                </svg>
+                            </a>
+                            <a href="https://wa.me/59163945700?text=Hola%20Kevin%2C%20vi%20tu%20portafolio%20y%20quiero%20conversar%20sobre%20un%20proyecto"
+                                target="_blank" class="social-btn" title="WhatsApp">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.5">
+                                    <path
+                                        d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                                </svg>
+                            </a>
+                            <a href="https://linkedin.com/in/kevin-torrez-pillco-513770323" target="_blank"
+                                class="social-btn" title="LinkedIn">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.5">
+                                    <path
+                                        d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                                    <rect x="2" y="9" width="4" height="12" />
+                                    <circle cx="4" cy="4" r="2" />
+                                </svg>
+                            </a>
+                            <a href="https://instagram.com/k3v1n_reing" target="_blank" class="social-btn"
+                                title="Instagram">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.5">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                                </svg>
+                            </a>
+                            <a href="https://github.com/ketopi" target="_blank" class="social-btn" title="GitHub">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.5">
+                                    <path
+                                        d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+                                </svg>
+                            </a>
+                        </div>
+                        <div class="availability">
+                            <div class="dot-available"></div>
+                            Disponible para nuevos proyectos
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
+    </section>
 
+    <!-- ─── FOOTER ─── -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">KT<span>/</span>dev — Kevin Torrez </div>
+        </div>
+    </footer>
 
-        <!-- ─── PROYECTOS ─── -->
-        <section id="proyectos">
-            <div class="container">
-                <div class="section-head fade-in">
-                    <div class="section-label">Proyectos</div>
-                    <h2 class="section-title">Trabajo <em>destacado</em></h2>
-                    <p class="section-sub">Selección de proyectos que reflejan mi enfoque en soluciones reales,
-                        arquitectura
-                        sólida y experiencia de usuario cuidada.</p>
-                </div>
+    <script>
+        // Nav scroll
+        const nav = document.getElementById('mainNav');
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('scrolled', window.scrollY > 50);
+        });
 
-                <div class="projects-grid">
+        // Mobile menu
+        function toggleMenu() {
+            const links = document.getElementById('navLinks');
+            links.classList.toggle('open');
+        }
+        function closeMenu() {
+            document.getElementById('navLinks').classList.remove('open');
+        }
 
-                    <!-- Proyecto 1 -->
-                    <div class="project-card fade-in">
-                        <div class="project-thumb">
-                            <img src="./geomovil.jpeg" alt="Geo Catastro Móvil" onerror="this.style.display='none'">
-                            <div class="project-thumb-fallback"
-                                style="background: linear-gradient(135deg, #0e1420, #1a2a3a);">🗺️</div>
-                            <span class="project-num">01</span>
-                        </div>
-                        <div class="project-body">
-                            <h3 class="project-title">Geo Catastro Móvil</h3>
-                            <p class="project-desc">Solución móvil integral para gestión catastral geográfica con
-                                sincronización de datos en tiempo real e integración GIS. Permite trabajo offline en
-                                campo
-                                con posterior sincronización al servidor central.</p>
+        // Active nav on scroll
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-links a');
 
-                        </div>
-                    </div>
-
-                    <!-- Proyecto 2 -->
-                    <div class="project-card fade-in fade-in-delay-1">
-                        <div class="project-thumb">
-                            <img src="./eccelisa.jpg" alt="Clasificación de techos" onerror="this.style.display='none'">
-                            <div class="project-thumb-fallback"
-                                style="background: linear-gradient(135deg, #0e1420, #1a1a2e);"></div>
-                            <span class="project-num">02</span>
-                        </div>
-                        <div class="project-body">
-                            <h3 class="project-title">Sistema de Gestión Parroquial</h3>
-                            <p class="project-desc">Ecclesia es un sistema integral de gestión parroquial diseñado para
-                                digitalizar y simplificar la administración de parroquias y comunidades religiosas.
-                                con versión web y versión de escritorio</p>
-
-
-                        </div>
-                    </div>
-
-                    <!-- Proyecto 3 -->
-                    <div class="project-card fade-in fade-in-delay-2">
-                        <div class="project-thumb">
-                            <img src="./alora.jpg" alt="Sistema de Alquiler" onerror="this.style.display='none'">
-                            <div class="project-thumb-fallback"
-                                style="background: linear-gradient(135deg, #0e1420, #1f2a1a);">🏠</div>
-                            <span class="project-num">03</span>
-                        </div>
-                        <div class="project-body">
-                            <h3 class="project-title">Sistema de Gestión de Alquiler</h3>
-                            <p class="project-desc">Plataforma de gestión de alquileres desarrollada en React con diseño
-                                minimalista, optimizada para una experiencia clara y eficiente. Interfaz intuitiva para
-                                propietarios e inquilinos.</p>
-
-                            <div class="project-links">
-                                <a href="https://alora-seven-sooty.vercel.app/" target="_blank" class="btn btn-primary">
-                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="2">
-                                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                                        <polyline points="15 3 21 3 21 9" />
-                                        <line x1="10" y1="14" x2="21" y2="3" />
-                                    </svg>
-                                    Demo en vivo
-                                </a>
-                            </div>
-
-                        </div>
-                    </div>
-
-                    <!-- Proyecto 4 -->
-                    <div class="project-card fade-in">
-                        <div class="project-thumb">
-                            <img src="./project4-1.jpg" alt="Gym Management API" onerror="this.style.display='none'">
-                            <div class="project-thumb-fallback"
-                                style="background: linear-gradient(135deg, #0e1420, #2a1a1a);">💪</div>
-                            <span class="project-num">04</span>
-                        </div>
-                        <div class="project-body">
-                            <h3 class="project-title">Gym Management API</h3>
-                            <p class="project-desc">Backend profesional en .NET 8 para gestión integral de un gimnasio.
-                                Arquitectura por capas, autenticación JWT, autorización RBAC y versionado de API (v1,
-                                v2)
-                                para garantizar escalabilidad.</p>
-
-                            <div class="project-links">
-                                <a href="https://github.com/ketopi/ApiGimnacio" target="_blank" class="btn btn-outline">
-                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="2">
-                                        <path
-                                            d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
-                                    </svg>
-                                    GitHub
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Proyecto 5 -->
-                    <div class="project-card fade-in fade-in-delay-1">
-                        <div class="project-thumb">
-                            <img src="./phoenix.png" alt="Server Monitoring" onerror="this.style.display='none'">
-                            <div class="project-thumb-fallback"
-                                style="background: linear-gradient(135deg, #0e1420, #0a1a2a);">📊</div>
-                            <span class="project-num">05</span>
-                        </div>
-                        <div class="project-body">
-                            <h3 class="project-title">Phoenix studio</h3>
-                            <p class="project-desc"> Sitio web moderno para Phoenix Studio, diseñado con una interfaz
-                                atractiva y una experiencia visual inmersiva. Desarrollado con tecnologías de última
-                                generación para ofrecer rendimiento, diseño responsive y una navegación fluida.
-                            </p>
-
-                        </div>
-                    </div>
-
-                    <!-- Proyecto 6 -->
-                    <div class="project-card fade-in fade-in-delay-2">
-                        <div class="project-thumb">
-                            <img src="./yolo.jpg" alt="Sistema de Gestión Parroquial"
-                                onerror="this.style.display='none'">
-                            <div class="project-thumb-fallback"
-                                style="background: linear-gradient(135deg, #0e1420, #2a1f0e);">⛪</div>
-                            <span class="project-num">06</span>
-                        </div>
-                        <div class="project-body">
-                            <h3 class="project-title">Clasificación de Tipos de Techo</h3>
-                            <p class="project-desc">Sistema de clasificación en tiempo real para diferentes tipos de
-                                tejados
-                                mediante algoritmos de deep learning. Diseñado para aplicaciones catastrales y
-                                geoespaciales
-                                con alta precisión de detección.</p>
-
-                        </div>
-
-                    </div>
-
-                </div>
-            </div>
-        </section>
-        <section id="contacto">
-            <div class="container">
-                <div class="contact-grid">
-                    <div class="fade-in">
-                        <div class="section-head">
-                            <div class="section-label">Contacto</div>
-                            <h2 class="section-title">¿Tienes un<br><em>proyecto en mente?</em></h2>
-                        </div>
-                        <p class="contact-intro">
-                            Siempre estoy abierto a discutir nuevas oportunidades, proyectos interesantes o posibles
-                            colaboraciones. No dudes en escribirme.
-                        </p>
-                    </div>
-
-                    <div class="fade-in fade-in-delay-2">
-                        <div class="social-panel">
-                            <h3 class="social-panel-title">Conectemos</h3>
-                            <p class="social-panel-sub">Encuéntrame en estas plataformas</p>
-                            <div class="socials">
-                                <a href="mailto:totokevin6@gmail.com" class="social-btn" title="Email">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="1.5">
-                                        <path
-                                            d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                                        <polyline points="22,6 12,13 2,6" />
-                                    </svg>
-                                </a>
-                                <a href="https://wa.me/59163945700?text=Hola%20Kevin%2C%20vi%20tu%20portafolio%20y%20quiero%20conversar%20sobre%20un%20proyecto"
-                                    target="_blank" class="social-btn" title="WhatsApp">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="1.5">
-                                        <path
-                                            d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-                                    </svg>
-                                </a>
-                                <a href="https://linkedin.com/in/kevin-torrez-pillco-513770323" target="_blank"
-                                    class="social-btn" title="LinkedIn">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="1.5">
-                                        <path
-                                            d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                                        <rect x="2" y="9" width="4" height="12" />
-                                        <circle cx="4" cy="4" r="2" />
-                                    </svg>
-                                </a>
-                                <a href="https://instagram.com/k3v1n_reing" target="_blank" class="social-btn"
-                                    title="Instagram">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="1.5">
-                                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-                                    </svg>
-                                </a>
-                                <a href="https://github.com/ketopi" target="_blank" class="social-btn" title="GitHub">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="1.5">
-                                        <path
-                                            d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
-                                    </svg>
-                                </a>
-                            </div>
-                            <div class="availability">
-                                <div class="dot-available"></div>
-                                Disponible para nuevos proyectos
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ─── FOOTER ─── -->
-        <footer>
-            <div class="footer-inner">
-                <div class="footer-brand">KT<span>/</span>dev — Kevin Torrez </div>
-            </div>
-        </footer>
-
-        <script>
-            // Nav scroll
-            const nav = document.getElementById('mainNav');
-            window.addEventListener('scroll', () => {
-                nav.classList.toggle('scrolled', window.scrollY > 50);
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(s => {
+                if (window.scrollY >= s.offsetTop - 120) current = s.id;
             });
-
-            // Mobile menu
-            function toggleMenu() {
-                const links = document.getElementById('navLinks');
-                links.classList.toggle('open');
-            }
-            function closeMenu() {
-                document.getElementById('navLinks').classList.remove('open');
-            }
-
-            // Active nav on scroll
-            const sections = document.querySelectorAll('section[id]');
-            const navLinks = document.querySelectorAll('.nav-links a');
-
-            window.addEventListener('scroll', () => {
-                let current = '';
-                sections.forEach(s => {
-                    if (window.scrollY >= s.offsetTop - 120) current = s.id;
-                });
-                navLinks.forEach(a => {
-                    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
-                });
+            navLinks.forEach(a => {
+                a.classList.toggle('active', a.getAttribute('href') === '#' + current);
             });
+        });
 
-            // Fade-in on scroll
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-            }, { threshold: 0.12 });
+        // Fade-in on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.12 });
 
-            document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 
 
 
-            /* PARTICLES CANVAS */
-            const canvas = document.getElementById('cvs'), ctx = canvas.getContext('2d');
-            let W, H, pts = [];
-            function rsz() {
-                const dpr = window.devicePixelRatio || 1;
+        /* PARTICLES CANVAS */
+        const canvas = document.getElementById('cvs'), ctx = canvas.getContext('2d');
+        let W, H, pts = [];
+        function rsz() {
+            const dpr = window.devicePixelRatio || 1;
 
-                W = canvas.offsetWidth;
-                H = canvas.offsetHeight;
+            W = canvas.offsetWidth;
+            H = canvas.offsetHeight;
 
-                canvas.width = W * dpr;
-                canvas.height = H * dpr;
+            canvas.width = W * dpr;
+            canvas.height = H * dpr;
 
-                ctx.setTransform(1, 0, 0, 1, 0, 0); // reset importante
-                ctx.scale(dpr, dpr);
+            ctx.setTransform(1, 0, 0, 1, 0, 0); // reset importante
+            ctx.scale(dpr, dpr);
+        }
+        rsz(); window.addEventListener('resize', () => { rsz(); init() });
+        class P {
+            constructor() { this.reset() }
+            reset() {
+                this.x = Math.random() * W; this.y = Math.random() * H; this.r = Math.random() * 3 + 1;
+                this.vx = (Math.random() - .5) * .25; this.vy = (Math.random() - .5) * .25; this.a = Math.random() * .7 + .03
             }
-            rsz(); window.addEventListener('resize', () => { rsz(); init() });
-            class P {
-                constructor() { this.reset() }
-                reset() {
-                    this.x = Math.random() * W; this.y = Math.random() * H; this.r = Math.random() * 3 + 1;
-                    this.vx = (Math.random() - .5) * .25; this.vy = (Math.random() - .5) * .25; this.a = Math.random() * .7 + .03
+            step() { this.x += this.vx; this.y += this.vy; if (this.x < 0 || this.x > W || this.y < 0 || this.y > H) this.reset() }
+            draw() { ctx.beginPath(); ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2); ctx.fillStyle = `rgba(100,220,180,${this.a})`; ctx.fill() }
+        }
+        function init() { pts = Array.from({ length: 130 }, () => new P()) }
+        init();
+        function frame() {
+            ctx.clearRect(0, 0, W, H);
+            pts.forEach(p => { p.step(); p.draw() });
+            for (let i = 0; i < pts.length; i++)for (let j = i + 1; j < pts.length; j++) {
+                const d = Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y);
+                if (d < 110) {
+                    ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y);
+                    ctx.strokeStyle = `rgba(100,220,180,${.1 * (1 - d / 110)})`; ctx.lineWidth = .8; ctx.stroke()
                 }
-                step() { this.x += this.vx; this.y += this.vy; if (this.x < 0 || this.x > W || this.y < 0 || this.y > H) this.reset() }
-                draw() { ctx.beginPath(); ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2); ctx.fillStyle = `rgba(100,220,180,${this.a})`; ctx.fill() }
             }
-            function init() { pts = Array.from({ length: 130 }, () => new P()) }
-            init();
-            function frame() {
-                ctx.clearRect(0, 0, W, H);
-                pts.forEach(p => { p.step(); p.draw() });
-                for (let i = 0; i < pts.length; i++)for (let j = i + 1; j < pts.length; j++) {
-                    const d = Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y);
-                    if (d < 110) {
-                        ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y);
-                        ctx.strokeStyle = `rgba(100,220,180,${.1 * (1 - d / 110)})`; ctx.lineWidth = .8; ctx.stroke()
-                    }
-                }
-                requestAnimationFrame(frame);
-            }
-            frame();
-        </script>
+            requestAnimationFrame(frame);
+        }
+        frame();
+    </script>
 </body>
 
 </html>

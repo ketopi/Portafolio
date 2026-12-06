@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kevin Torrez Pillco — CV Híbrido</title>
+    <style>
+        :root {
+            --ink: #0f172a;
+            --muted: #475569;
+            --accent: #0f766e;
+            --accent-soft: #ccfbf1;
+            --line: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            color: var(--ink);
+            background: #eef1f5;
+            font-size: 10pt;
+            line-height: 1.48;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 24px auto;
+            background: #fff;
+            padding: 14mm 15mm;
+            box-shadow: 0 18px 50px rgba(15, 23, 42, 0.16);
+        }
+
+        /* HEADER */
+        .cv-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 24px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--ink);
+        }
+
+        .cv-header h1 {
+            font-size: 25pt;
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            font-weight: 700;
+        }
+
+        .cv-header .role {
+            margin-top: 5px;
+            font-size: 10.6pt;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .contact {
+            display: grid;
+            gap: 1px;
+            text-align: right;
+            font-size: 8.8pt;
+            color: var(--muted);
+            align-content: start;
+            max-width: 88mm;
+            overflow-wrap: anywhere;
+        }
+
+        .contact strong {
+            color: var(--ink);
+            font-weight: 600;
+        }
+
+        /* SECTIONS */
+        section {
+            margin-top: 13px;
+            break-inside: avoid;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 8.8pt;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--line);
+        }
+
+        .summary {
+            color: var(--muted);
+            text-align: justify;
+        }
+
+        .summary strong {
+            color: var(--ink);
+        }
+
+        /* ENTRIES */
+        .entry {
+            margin-bottom: 8px;
+            break-inside: avoid;
+        }
+
+        .entry:last-child {
+            margin-bottom: 0;
+        }
+
+        .entry-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+        }
+
+        .entry-title {
+            font-weight: 700;
+            font-size: 10.2pt;
+        }
+
+        .entry-org {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .entry-date {
+            white-space: nowrap;
+            font-size: 8.6pt;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .entry ul {
+            margin: 2px 0 0 14px;
+            color: var(--muted);
+        }
+
+        .entry li {
+            margin-bottom: 1px;
+        }
+
+        /* PROJECTS */
+        .project {
+            margin-bottom: 7px;
+            break-inside: avoid;
+        }
+
+        .project:last-child {
+            margin-bottom: 0;
+        }
+
+        .project-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 10px;
+        }
+
+        .project-title {
+            font-weight: 700;
+        }
+
+        .project-stack {
+            font-size: 8.2pt;
+            color: var(--accent);
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .project p {
+            color: var(--muted);
+            margin-top: 1px;
+        }
+
+        /* SKILLS */
+        .skills {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5px 22px;
+        }
+
+        .skill-row {
+            display: grid;
+            grid-template-columns: 86px 1fr;
+            gap: 8px;
+            font-size: 8.9pt;
+            break-inside: avoid;
+        }
+
+        .skill-label {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 8.4pt;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .skill-value {
+            color: var(--muted);
+        }
+
+        /* EXTRAS */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .note {
+            color: var(--muted);
+            font-size: 8.9pt;
+        }
+
+        .list {
+            margin: 0 0 0 14px;
+            color: var(--muted);
+            font-size: 8.9pt;
+        }
+
+        .list li {
+            margin-bottom: 1px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--accent-soft);
+            color: var(--accent);
+            border-radius: 3px;
+            padding: 1px 6px;
+            font-size: 8.2pt;
+            font-weight: 600;
+            margin: 0 3px 3px 0;
+        }
+
+        /* PRINT */
+        .print-bar {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            z-index: 10;
+        }
+
+        .print-bar button {
+            font: inherit;
+            font-size: 9pt;
+            font-weight: 600;
+            background: var(--accent);
+            color: #fff;
+            border: 0;
+            border-radius: 6px;
+            padding: 9px 14px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(15, 118, 110, 0.3);
+        }
+
+        @page {
+            size: A4;
+            margin: 12mm 13mm;
+        }
+
+        @media print {
+            body {
+                background: #fff;
+                font-size: 9.7pt;
+            }
+
+            .page {
+                width: auto;
+                min-height: 0;
+                margin: 0;
+                padding: 0;
+                box-shadow: none;
+            }
+
+            .print-bar {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="print-bar">
+        <button onclick="window.print()">Descargar / Imprimir PDF</button>
+    </div>
+
+    <main class="page">
+        <header class="cv-header">
+            <div>
+                <h1>Kevin Torrez Pillco</h1>
+                <p class="role">Ingeniero en Sistemas · Desarrollador Full Stack</p>
+            </div>
+            <div class="contact">
+                <span>Cochabamba, Bolivia</span>
+                <span><strong>Email:</strong> <a href="mailto:totokevin6@gmail.com">totokevin6@gmail.com</a></span>
+                <span><strong>Tel:</strong> <a href="https://wa.me/59163945700">+591 639 45700</a></span>
+                <span><a
+                        href="https://linkedin.com/in/kevin-torrez-pillco-513770323">linkedin.com/in/kevin-torrez-pillco-513770323</a></span>
+                <span><a href="https://ketopi.github.io/Portafolio/">ketopi.github.io/Portafolio</a></span>
+            </div>
+        </header>
+
+        <section>
+            <div class="section-title">Perfil profesional</div>
+            <p class="summary">
+                Ingeniero en Sistemas y desarrollador Full Stack enfocado en diseñar y construir soluciones tecnológicas
+                de principio a fin. Cuento con experiencia en el desarrollo de aplicaciones <strong>web, móviles y de
+                    escritorio</strong>, APIs e infraestructura tecnológica.
+                 Enfocado en construir soluciones escalables, mantenibles y orientadas a resolver
+                problemas reales.
+            </p>
+        </section>
+
+        <section>
+            <div class="section-title">Experiencia</div>
+
+            <div class="entry">
+                <div class="entry-head">
+                    <div class="entry-title">Desarrollador Full Stack <span class="entry-org">— Freelance</span></div>
+                    <div class="entry-date">Actualidad · Cochabamba, Bolivia</div>
+                </div>
+                <ul>
+                    <li>Desarrollo end-to-end de aplicaciones web, móviles y de escritorio, APIs REST,
+                        bases de datos e integración de servicios externos.</li>
+                    <li>Ciclo completo: análisis de requerimientos, arquitectura, implementación,
+                        despliegue y mantenimiento.</li>
+                    <li>Integración de tecnologías y procesamiento de datos geoespaciales para
+                        proyectos catastrales.</li>
+                </ul>
+            </div>
+
+            <div class="entry">
+                <div class="entry-head">
+                    <div class="entry-title">Pasantía — Operaciones y Monitoreo <span class="entry-org">— VIVA
+                            (Trilogy)</span></div>
+                    <div class="entry-date">2025 · Cochabamba, Bolivia</div>
+                </div>
+                <ul>
+                    <li>Seguimiento de disponibilidad y rendimiento de aplicaciones, servidores, bases de datos y
+                        clústeres de Kubernetes, etc.</li>
+                    <li>Implementación y configuración de herramientas de monitoreo, sistemas de alertas y análisis de
+                        logs.</li>
+                    <li>Identificación oportuna de incidencias, contribuyendo a la estabilidad y continuidad de los
+                        servicios.</li>
+                </ul>
+            </div>
+
+            <div class="entry">
+                <div class="entry-head">
+                    <div class="entry-title">Pasantía — Desarrollo de Software <span class="entry-org">— Catastro
+                            Cochabamba (Alcaldía)</span></div>
+                    <div class="entry-date">2024 · Cochabamba, Bolivia</div>
+                </div>
+                <ul>
+                    <li>Desarrollo y optimización de aplicaciones móviles y plataformas web para la gestión catastral
+                        municipal.</li>
+                    <li>Soluciones para mapas geoespaciales, empadronamiento, consulta de trámites y digitalización de
+                        documentos.</li>
+                    <li>Actualización de librerías, integración de APIs, geolocalización y optimización de interfaces.
+                    </li>
+                </ul>
+            </div>
+
+        </section>
+
+        <section>
+            <div class="section-title">Educación</div>
+
+            <div class="entry">
+                <div class="entry-head">
+                    <div class="entry-title">Ingeniero en Sistemas <span class="entry-org">— Universidad Privada Franz
+                            Tamayo (UNIFRANZ)</span></div>
+                    <div class="entry-date">2026 · Cochabamba, Bolivia</div>
+                </div>
+            </div>
+
+            <div class="entry">
+                <div class="entry-head">
+                    <div class="entry-title">Bachillerato <span class="entry-org">— Colegio Padre Jerónimo Usera</span>
+                    </div>
+                    <div class="entry-date">2019 · Cochabamba, Bolivia</div>
+                </div>
+            </div>
+
+            <div class="entry">
+                <div class="entry-head">
+                    <div class="entry-title">Tecnico en Aplicaciones y Hardware <span class="entry-org">— Colegio Padre Jerónimo Usera</span></div>
+                    <div class="entry-date">2017 · Cochabamba, Bolivia</div>
+                </div>
+            </div>
+
+            <div class="entry">
+                <div class="entry-head">
+                    <div class="entry-title">Operador en Computadoras <span class="entry-org">— Tecnológico Privado
+                            Boliviano</span></div>
+                    <div class="entry-date">2015 · Cochabamba, Bolivia</div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-title">Certificaciones y logros</div>
+            <ul class="list">
+                <li><strong>1.er lugar</strong> — Simulador de Negocios, Toma de Decisiones y Análisis (LABSAG ·
+                    SIMPRO), UNIFRANZ (2023)</li>
+                <li><strong>2.º lugar</strong> — Hackathon "Personas Desaparecidas" · UNIFRANZ (2023)</li>
+                <li><strong>Participación</strong> — Feria Cocha Innova · UNIFRANZ (2023)</li>
+                <li><strong>Dirección Geográfica y Catastro</strong> — GAMC (2024)</li>
+                <li><strong>Viva — Nuevatel (Trilogy)</strong> · VIVA (2025)</li>
+                <li><strong>Curso completo de SQL</strong> — midudev (2026)</li>
+                <li><strong>Título profesional nacional: Ingeniero en Sistemas</strong> — UNIFRANZ (2026)</li>
+            </ul>
+        </section>
+
+        <section>
+            <div class="section-title">Proyectos destacados</div>
+
+            <div class="project">
+                <div class="project-head">
+                    <div class="project-title">Geo Catastro Móvil</div>
+                    <div class="project-stack">React Native · Expo · ArcGIS (Esri) · FastAPI · Push Notifications</div>
+                </div>
+                <p>Aplicación móvil para consulta, registro y actualización de predios en campo, con verificación
+                    territorial y gestión de datos georreferenciados.</p>
+            </div>
+
+            <div class="project">
+                <div class="project-head">
+                    <div class="project-title">Fidara — Sistema de Gestión Parroquial</div>
+                    <div class="project-stack">Electron · React · SQLite · Auto-Updater · Backups cifrados </div>
+                </div>
+                <p>Sistema de escritorio para digitalizar procesos administrativos de iglesias y comunidades, con
+                    gestión de registros, generación automatizada de certificados de cada sacramento y un sistema de
+                    actualización que notifica nuevas versiones y permite al usuario decidir cuándo descargarlas.</p>
+            </div>
+
+            <div class="project">
+                <div class="project-head">
+                    <div class="project-title">Sistema POS para Restaurante</div>
+                    <div class="project-stack">React · NestJS · PostgreSQL · Podman Compose </div>
+                </div>
+                <p>Sistema POS con administración de productos y categorías, gestión de pedidos para cocina,
+                    impresión de tickets desde caja y cocina vía impresoras Wi-Fi, y cobros en efectivo
+                    (pagos QR y tarjeta en desarrollo).</p>
+            </div>
+
+            <div class="project">
+                <div class="project-head">
+                    <div class="project-title">Centro de Monitoreo — Infraestructura y Servicios</div>
+                    <div class="project-stack">Zabbix · Grafana · Elasticsearch</div>
+                </div>
+                <p>Monitoreo centralizado de aplicaciones, servidores y bases de datos, con métricas, alertas y análisis
+                    de logs para anticipar incidentes y asegurar la disponibilidad.</p>
+            </div>
+
+            <div class="project">
+                <div class="project-head">
+                    <div class="project-title">Design System — Biblioteca de Componentes UI</div>
+                    <div class="project-stack">React · TypeScript · Storybook · Tailwind CSS · Temas (dark/light)</div>
+                </div>
+                <p>Biblioteca de componentes reutilizables documentados en Storybook, con soporte de temas
+                    claro/oscuro, tokens de diseño y foco en consistencia visual, mantenibilidad y reutilización
+                    entre proyectos.</p>
+            </div>
+
+            <div class="project">
+                <div class="project-head">
+                    <div class="project-title">SUMATE — Sistema de Empadronamiento</div>
+                    <div class="project-stack">React Native · Expo · Geolocalización · RBAC</div>
+                </div>
+                <p>Aplicación móvil para registro, gestión y geolocalización de puntos de empadronamiento, con roles de
+                    usuario, empadronador y administrador.</p>
+            </div>
+
+
+        </section>
+
+        <section>
+            <div class="section-title">Habilidades técnicas</div>
+            <div class="skills">
+                <div class="skill-row">
+                    <div class="skill-label">Desarrollo</div>
+                    <div class="skill-value">React, TypeScript, JavaScript, React Native, Expo, Tailwind CSS, FastAPI,
+                        NestJS, .NET/C#, Python, Prisma</div>
+                </div>
+                <div class="skill-row">
+                    <div class="skill-label">Datos</div>
+                    <div class="skill-value">PostgreSQL, MySQL, SQL Server, SQLite, Firebase, InfluxDB, DBeaver</div>
+                </div>
+                <div class="skill-row">
+                    <div class="skill-label">DevOps</div>
+                    <div class="skill-value">Docker, Docker Compose, Podman, Kubernetes, Linux (Ubuntu/RHEL/CentOs),
+                        Git,
+                        GitHub, GitLab, GitHub Actions, Jenkins, CI/CD</div>
+                </div>
+                <div class="skill-row">
+                    <div class="skill-label">Monitoreo</div>
+                    <div class="skill-value">Zabbix, Prometheus, Grafana, Elasticsearch, alertas y análisis de logs
+                    </div>
+                </div>
+                <div class="skill-row">
+                    <div class="skill-label">Calidad</div>
+                    <div class="skill-value">SOLID, patrones de diseño, Storybook, Vitest, Playwright, k6, Postman,
+                        OWASP Top 10, Lighthouse, axe-core</div>
+                </div>
+                <div class="skill-row">
+                    <div class="skill-label">GIS</div>
+                    <div class="skill-value">GIS/SIG, GeoServer, Esri/ArcGIS, GeoNode, Mapbox, Mobile GIS</div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="two-col">
+                <div>
+                    <div class="section-title">Idiomas</div>
+                    <p class="note">Español — nativo</p>
+                    <p class="note">Inglés — intermedio</p>
+                </div>
+                <div>
+                    <div class="section-title">Habilidades blandas</div>
+                    <p class="note">Resolución de problemas</p>
+                    <p class="note">Trabajo en equipo</p>
+                    <p class="note">Aprendizaje autodidacta</p>
+                    <p class="note">Responsabilidad</p>
+                    <p class="note">Adaptabilidad a nuevas tecnologías</p>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>

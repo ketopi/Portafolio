@@ -749,6 +749,129 @@
             flex: 1;
         }
 
+        /* Capturas de apps móviles: se muestran completas, sin recortes */
+        .project-thumb--app {
+            height: 300px;
+            background: radial-gradient(circle at 50% 35%, #16232e, #090e14 75%);
+        }
+
+        .project-thumb--app img {
+            object-fit: contain;
+            padding: 0.75rem;
+            filter: brightness(1);
+        }
+
+        .project-thumb--strip {
+            height: 200px;
+            background: radial-gradient(circle at 50% 35%, #16232e, #090e14 75%);
+        }
+
+        .project-thumb--strip img {
+            object-fit: contain;
+            filter: brightness(1);
+        }
+
+        .project-card:hover .project-thumb--app img,
+        .project-card:hover .project-thumb--strip img {
+            transform: none;
+        }
+
+        .project-thumb img {
+            cursor: zoom-in;
+        }
+
+        .project-thumb img:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: -4px;
+        }
+
+        .project-thumb::after {
+            content: "⤢";
+            position: absolute;
+            right: 0.7rem;
+            bottom: 0.7rem;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(8, 12, 16, 0.72);
+            color: var(--accent);
+            font-size: 0.95rem;
+            line-height: 1;
+            pointer-events: none;
+            opacity: 0;
+            transform: translateY(4px);
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            backdrop-filter: blur(4px);
+        }
+
+        .project-card:hover .project-thumb::after,
+        .project-thumb:focus-within::after {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (hover: none) {
+            .project-thumb::after {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        /* Lightbox para ver las capturas en tamaño completo */
+        .project-lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 300;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(1rem, 4vw, 3rem);
+            background: rgba(4, 8, 12, 0.94);
+            backdrop-filter: blur(8px);
+        }
+
+        .project-lightbox.open {
+            display: flex;
+        }
+
+        .project-lightbox img {
+            max-width: 100%;
+            max-height: calc(100vh - 4rem);
+            max-height: calc(100dvh - 4rem);
+            object-fit: contain;
+            border-radius: 10px;
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65);
+        }
+
+        .project-lightbox-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            font-size: 1.5rem;
+            line-height: 1;
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .project-lightbox-close:hover {
+            background: var(--accent);
+            color: var(--bg);
+        }
+
+        body.lightbox-open {
+            overflow: hidden;
+        }
+
         .project-thumb-fallback {
             width: 100%;
             height: 100%;
@@ -1149,6 +1272,14 @@
             .projects-grid {
                 grid-template-columns: 1fr;
             }
+
+            .project-thumb--app {
+                height: 340px;
+            }
+
+            .project-thumb--strip {
+                height: 220px;
+            }
         }
 
         #cvs {
@@ -1365,7 +1496,9 @@
                             <div class="skill-group-title">DevOps & Cloud</div>
                             <div class="skill-tags">
                                 <span class="skill-tag">Docker</span>
+                                <span class="skill-tag">Docker Compose</span>
                                 <span class="skill-tag">Linux</span>
+                                <span class="skill-tag">Nginx</span>
                                 <span class="skill-tag">Git</span>
                                 <span class="skill-tag">GitHub Actions</span>
                                 <span class="skill-tag">CI/CD</span>
@@ -1430,7 +1563,7 @@
                                 <span class="skill-tag">k6</span>
                                 <span class="skill-tag">nginx</span>
                                 <span class="skill-tag">Postman</span>
-                                <span class="skill-tag">WinSCP</span>                                
+                                <span class="skill-tag">WinSCP</span>
                                 <span class="skill-tag">DBeaver</span>
                                 <span class="skill-tag">Lighthouse</span>
                                 <span class="skill-tag">@axe-core/playwright</span>
@@ -1466,7 +1599,7 @@
 
                 <!-- Proyecto 1 -->
                 <div class="project-card fade-in">
-                    <div class="project-thumb">
+                    <div class="project-thumb project-thumb--strip">
                         <img src="./img/geomovil.webp" alt="Geo Catastro Móvil" onerror="this.style.display='none'">
                         <div class="project-thumb-fallback"
                             style="background: linear-gradient(135deg, #0e1420, #1a2a3a);">🗺️</div>
@@ -1607,6 +1740,35 @@
 
                 <div class="project-card fade-in">
                     <div class="project-thumb">
+                        <img src="./img/concesionarioAutos.webp" alt="Landing Page de concesionario de automóviles"
+                            onerror="this.style.display='none'">
+                        <div class="project-thumb-fallback"
+                            style="background: linear-gradient(135deg, #0e1420, #1a1a2e);">🚗</div>
+                        <span class="project-num">05</span>
+                    </div>
+
+                    <div class="project-body">
+                        <h3 class="project-title">Landing Page — Concesionario de Automóviles</h3>
+                        <p class="project-desc">
+                            Desarrollo de una página web orientada a la promoción y comercialización
+                            de vehículos. Presenta un catálogo visual de automóviles, información
+                            detallada de cada modelo, características, precios y opciones de contacto.
+                            Diseñada para ofrecer una experiencia de navegación atractiva, facilitar
+                            la búsqueda de vehículos y generar oportunidades de venta mediante
+                            llamadas a la acción y canales de contacto directo.
+                        </p>
+                        <div class="project-stack">
+                            <span class="stack-badge">React</span>
+                            <span class="stack-badge">Tailwind CSS</span>
+                            <span class="stack-badge">Responsive Design</span>
+                            <span class="stack-badge">Landing Page</span>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="project-card fade-in">
+                    <div class="project-thumb project-thumb--app">
                         <img src="./img/project-6.webp" alt="Seguimiento de trámites catastrales"
                             onerror="this.style.display='none'">
                         <div class="project-thumb-fallback"
@@ -1635,7 +1797,7 @@
 
                 <!-- Proyecto 5 -->
                 <div class="project-card fade-in">
-                    <div class="project-thumb">
+                    <div class="project-thumb project-thumb--app">
                         <img src="./img/project-4.webp" alt="SUMATE — Sistema de Empadronamiento"
                             onerror="this.style.display='none'">
                         <div class="project-thumb-fallback"
@@ -1666,56 +1828,35 @@
 
 
                 <div class="project-card fade-in">
-                    <div class="project-thumb">
-                        <img src="./img/project-5.webp" alt="Consulta de documentación catastral"
+                    <div class="project-thumb project-thumb--app">
+                        <img src="./img/carnaval.webp" alt="Jallaki - Cancionero del Carnaval de Oruro"
                             onerror="this.style.display='none'">
                         <div class="project-thumb-fallback"
-                            style="background: linear-gradient(135deg, #0e1420, #0a1a2a);">📊</div>
+                            style="background: linear-gradient(135deg, #0e1420, #0a1a2a);">🎶</div>
                         <span class="project-num">08</span>
                     </div>
 
                     <div class="project-body">
-                        <h3 class="project-title">Consulta de Documentación Catastral</h3>
+                        <h3 class="project-title">Jallaki – Cancionero del Carnaval de Oruro</h3>
 
                         <p class="project-desc">
-                            Aplicación móvil orientada a facilitar el acceso a la
-                            información catastral por parte de los funcionarios.
-                            Permite buscar predios mediante su código catastral y
-                            consultar de forma centralizada su documentación asociada,
-                            incluyendo archivos PDF, planos y otros documentos
-                            relevantes, agilizando la revisión y consulta de
-                            información técnica de cada predio.
+                            Aplicación móvil diseñada para preservar y difundir la riqueza musical
+                            del Carnaval de Oruro. Permite a los usuarios descubrir y aprender las
+                            canciones tradicionales de las diferentes danzas, como morenadas,
+                            tobas y otras expresiones folklóricas. Facilita el aprendizaje de las
+                            letras y promueve la transmisión de la cultura y tradición carnavalera
+                            a nuevas generaciones.
                         </p>
+
                         <div class="project-stack">
                             <span class="stack-badge">React Native</span>
                             <span class="stack-badge">Expo</span>
-                            <span class="stack-badge">Documentos PDF</span>
-                        </div>
-
-                    </div>
-                </div>
-
-
-
-                <div class="project-card fade-in fade-in-delay-2">
-                    <div class="project-thumb">
-                        <img src="./img/alora.webp" alt="Sistema de Alquiler" onerror="this.style.display='none'">
-                        <div class="project-thumb-fallback"
-                            style="background: linear-gradient(135deg, #0e1420, #1f2a1a);">🏠</div>
-                        <span class="project-num">09</span>
-                    </div>
-                    <div class="project-body">
-                        <h3 class="project-title">Sistema de Gestión de Alquiler (Frontend)</h3>
-                        <p class="project-desc">Interfaz de gestión de alquileres desarrollada en React + Tailwind con
-                            diseño minimalista y enfoque en usabilidad para propietarios e inquilinos. Proyecto de
-                            frontend (sin backend).</p>
-                        <div class="project-stack">
-                            <span class="stack-badge">React</span>
-                            <span class="stack-badge">Tailwind CSS</span>
-                            <span class="stack-badge">Vercel</span>
+                            <span class="stack-badge">Cancionero digital</span>
+                            <span class="stack-badge">Cultura folklórica</span>
                         </div>
                     </div>
                 </div>
+
 
                 <!-- Proyecto 5 -->
                 <div class="project-card fade-in fade-in-delay-1">
@@ -1880,6 +2021,13 @@
         </div>
     </footer>
 
+    <!-- Lightbox de proyectos -->
+    <div class="project-lightbox" id="projectLightbox" role="dialog" aria-modal="true"
+        aria-label="Imagen ampliada del proyecto" aria-hidden="true">
+        <button type="button" class="project-lightbox-close" aria-label="Cerrar imagen">&times;</button>
+        <img id="projectLightboxImg" alt="">
+    </div>
+
     <script>
         // Nav scroll
         const nav = document.getElementById('mainNav');
@@ -1959,6 +2107,65 @@
             requestAnimationFrame(frame);
         }
         frame();
+
+        /* LIGHTBOX DE PROYECTOS */
+        const projectLightbox = document.getElementById('projectLightbox');
+        const projectLightboxImg = document.getElementById('projectLightboxImg');
+        const projectLightboxClose = document.querySelector('.project-lightbox-close');
+        let projectLightboxTrigger = null;
+
+        function openProjectLightbox(img) {
+            if (!projectLightbox || !projectLightboxImg) return;
+            projectLightboxTrigger = img;
+            projectLightboxImg.src = img.currentSrc || img.src;
+            projectLightboxImg.alt = img.alt || 'Imagen ampliada del proyecto';
+            projectLightbox.classList.add('open');
+            projectLightbox.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('lightbox-open');
+            if (projectLightboxClose) projectLightboxClose.focus();
+        }
+
+        function closeProjectLightbox() {
+            if (!projectLightbox) return;
+            projectLightbox.classList.remove('open');
+            projectLightbox.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('lightbox-open');
+            projectLightboxImg.removeAttribute('src');
+            projectLightboxImg.alt = '';
+            if (projectLightboxTrigger) projectLightboxTrigger.focus();
+            projectLightboxTrigger = null;
+        }
+
+        document.querySelectorAll('.project-thumb img').forEach(img => {
+            img.tabIndex = 0;
+            img.setAttribute('role', 'button');
+            img.setAttribute('aria-haspopup', 'dialog');
+            img.setAttribute('aria-label', `Ampliar imagen: ${img.alt || 'proyecto'}`);
+
+            img.addEventListener('click', () => openProjectLightbox(img));
+            img.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openProjectLightbox(img);
+                }
+            });
+        });
+
+        if (projectLightbox) {
+            projectLightbox.addEventListener('click', e => {
+                if (e.target === projectLightbox) closeProjectLightbox();
+            });
+        }
+
+        if (projectLightboxClose) {
+            projectLightboxClose.addEventListener('click', closeProjectLightbox);
+        }
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && projectLightbox && projectLightbox.classList.contains('open')) {
+                closeProjectLightbox();
+            }
+        });
     </script>
 </body>
 
